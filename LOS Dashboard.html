@@ -1,0 +1,1746 @@
+html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOS·Stream — Command Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy-900:#050E1F; --navy-800:#0C1A36; --navy-700:#112347;
+  --navy-600:#163060; --navy-500:#1B3E7A; --navy-400:#2253A3;
+  --brand:#1A56DB; --brand-lt:#3B82F6; --brand-dim:#EFF6FF;
+  --gold:#C8971A; --gold-lt:#F0B429; --gold-dim:#FFFBEB;
+  --emerald:#059669; --emerald-lt:#10B981; --emerald-dim:#ECFDF5;
+  --rose:#DC2626; --rose-lt:#F87171; --rose-dim:#FEF2F2;
+  --amber:#D97706; --amber-lt:#FBBF24; --amber-dim:#FFFBEB;
+  --violet:#7C3AED; --violet-dim:#F5F3FF;
+  --teal:#0891B2; --teal-dim:#ECFEFF;
+  --g50:#F8FAFC; --g100:#F1F5F9; --g150:#E8EFF7; --g200:#E2E8F0;
+  --g300:#CBD5E1; --g400:#94A3B8; --g500:#64748B;
+  --g600:#475569; --g700:#334155; --g800:#1E293B; --white:#FFFFFF;
+  --r6:6px; --r8:8px; --r10:10px; --r12:12px; --r16:16px; --r20:20px;
+  --sh-sm:0 2px 8px rgba(12,26,54,.08),0 1px 2px rgba(12,26,54,.04);
+  --sh-md:0 4px 16px rgba(12,26,54,.10),0 2px 6px rgba(12,26,54,.06);
+  --sh-lg:0 8px 32px rgba(12,26,54,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#F0F4FA;color:var(--g800);font-size:13px;line-height:1.5;min-height:100vh}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--g100)}
+::-webkit-scrollbar-thumb{background:var(--g300);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--g400)}
+
+/* ══════════ TOP HEADER ══════════ */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:300;
+  height:60px;
+  background:linear-gradient(135deg,var(--navy-900) 0%,var(--navy-800) 50%,var(--navy-700) 100%);
+  display:flex;align-items:center;padding:0 20px;gap:14px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  box-shadow:0 2px 24px rgba(0,0,0,.35);
+}
+.logo-wrap{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
+.logo-mark{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-lt));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 12px rgba(26,86,219,.4);
+  font-size:16px;font-weight:800;color:#fff;letter-spacing:-1px;
+}
+.logo-text{line-height:1.15}
+.logo-text .los{color:#fff;font-size:15px;font-weight:800;letter-spacing:-.4px}
+.logo-text .los span{color:var(--brand-lt)}
+.logo-text .sub{color:rgba(255,255,255,.35);font-size:10px;font-weight:500;letter-spacing:.3px}
+.tb-sep{width:1px;height:30px;background:rgba(255,255,255,.08);flex-shrink:0}
+.tb-org{line-height:1.25;min-width:0}
+.tb-org .name{color:rgba(255,255,255,.9);font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px}
+.tb-org .type{color:rgba(255,255,255,.38);font-size:10px;font-weight:500;letter-spacing:.3px;text-transform:uppercase}
+.tb-spacer{flex:1}
+.tb-clock{text-align:right;line-height:1.2}
+.tb-clock .time{color:#fff;font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:600;letter-spacing:1px}
+.tb-clock .date{color:rgba(255,255,255,.4);font-size:10px;font-weight:500}
+.tb-notif{position:relative;width:34px;height:34px;border-radius:var(--r8);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;color:rgba(255,255,255,.65);font-size:16px}
+.tb-notif:hover{background:rgba(255,255,255,.13)}
+.tb-notif .badge{position:absolute;top:-4px;right:-4px;width:16px;height:16px;border-radius:50%;background:var(--rose);color:#fff;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--navy-800)}
+.tb-user{display:flex;align-items:center;gap:8px;padding:5px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:20px;cursor:pointer;transition:background .2s}
+.tb-user:hover{background:rgba(255,255,255,.13)}
+.tb-user-av{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--brand-lt),var(--teal));display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0}
+.tb-user-info .uname{color:rgba(255,255,255,.9);font-size:12px;font-weight:700}
+.tb-user-info .urole{color:rgba(255,255,255,.38);font-size:10px}
+.sla-pill{display:flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;background:rgba(5,150,105,.15);border:1px solid rgba(5,150,105,.25);font-size:11px;font-weight:700;color:#34D399;white-space:nowrap}
+.sla-pill .dot{width:6px;height:6px;border-radius:50%;background:#34D399;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ══════════ SUB-HEADER (BRANCH INFO + SEARCH) ══════════ */
+.subbar{
+  position:fixed;top:60px;left:0;right:0;z-index:290;
+  height:44px;background:var(--navy-800);
+  display:flex;align-items:center;padding:0 20px;gap:12px;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.branch-tag{display:flex;align-items:center;gap:6px;padding:4px 12px;background:rgba(255,255,255,.06);border-radius:20px;border:1px solid rgba(255,255,255,.08)}
+.branch-tag .label{color:rgba(255,255,255,.35);font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+.branch-tag .val{color:rgba(255,255,255,.85);font-size:12px;font-weight:700}
+.branch-tag .val.mono{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand-lt)}
+.sb-search{
+  flex:1;max-width:520px;position:relative;
+}
+.sb-search input{
+  width:100%;height:32px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  border-radius:20px;padding:0 16px 0 36px;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;
+  outline:none;transition:all .2s;
+}
+.sb-search input::placeholder{color:rgba(255,255,255,.3)}
+.sb-search input:focus{background:rgba(255,255,255,.13);border-color:var(--brand-lt);box-shadow:0 0 0 3px rgba(59,130,246,.15)}
+.sb-search .si{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:rgba(255,255,255,.3);font-size:14px;pointer-events:none}
+.sb-search .search-types{display:flex;gap:4px;margin-left:8px;flex-shrink:0}
+.search-type-pill{padding:3px 9px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.4);font-size:10px;font-weight:600;cursor:pointer;transition:all .15s}
+.search-type-pill:hover,.search-type-pill.active{background:rgba(26,86,219,.3);border-color:var(--brand-lt);color:var(--brand-lt)}
+.sb-search-wrap{display:flex;align-items:center;flex:1;max-width:660px}
+.new-app-ctas{display:flex;gap:6px;margin-left:auto}
+.cta-btn{
+  display:flex;align-items:center;gap:5px;padding:5px 13px;border-radius:var(--r8);
+  font-size:11.5px;font-weight:700;border:none;cursor:pointer;transition:all .18s;
+  font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;
+}
+.cta-btn.primary{background:var(--brand);color:#fff}
+.cta-btn.primary:hover{background:#1248b3;box-shadow:0 4px 12px rgba(26,86,219,.35)}
+.cta-btn.ghost{background:rgba(255,255,255,.08);color:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.12)}
+.cta-btn.ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+
+/* ══════════ SHELL / LAYOUT ══════════ */
+.shell{padding-top:104px;display:flex;min-height:100vh}
+.left-nav{
+  position:fixed;top:104px;bottom:0;left:0;width:56px;
+  background:var(--navy-800);border-right:1px solid rgba(255,255,255,.05);
+  display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:4px;
+  z-index:280;overflow:hidden;transition:width .25s cubic-bezier(.4,0,.2,1);
+}
+.left-nav:hover{width:200px}
+.nav-item{
+  width:100%;display:flex;align-items:center;gap:10px;padding:10px 16px;
+  border-radius:0;cursor:pointer;border:none;background:none;
+  color:rgba(255,255,255,.4);font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;font-weight:600;
+  transition:all .18s;text-align:left;white-space:nowrap;overflow:hidden;
+  position:relative;
+}
+.nav-item:hover{color:rgba(255,255,255,.85);background:rgba(255,255,255,.06)}
+.nav-item.active{color:var(--brand-lt);background:rgba(26,86,219,.15)}
+.nav-item.active::before{content:'';position:absolute;left:0;top:25%;bottom:25%;width:3px;background:var(--brand-lt);border-radius:0 3px 3px 0}
+.nav-item .ni{font-size:17px;flex-shrink:0;width:24px;text-align:center}
+.nav-label{opacity:0;transition:opacity .2s .05s;pointer-events:none}
+.left-nav:hover .nav-label{opacity:1}
+.nav-spacer{flex:1}
+
+.main{margin-left:56px;flex:1;padding:20px 20px 40px;min-width:0;max-width:calc(100vw - 56px)}
+
+/* ══════════ SECTION TITLES ══════════ */
+.sec-title{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-title h2{font-size:14px;font-weight:800;color:var(--navy-800);letter-spacing:-.2px}
+.sec-title .badge{padding:2px 9px;border-radius:10px;background:var(--brand-dim);color:var(--brand);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.sec-title .line{flex:1;height:1px;background:var(--g200)}
+.sec-title .action{padding:5px 12px;border-radius:var(--r8);background:none;border:1.5px solid var(--g200);color:var(--g600);font-size:11px;font-weight:700;cursor:pointer;transition:all .18s;font-family:'Plus Jakarta Sans',sans-serif}
+.sec-title .action:hover{border-color:var(--brand);color:var(--brand)}
+
+/* ══════════ KPI CARDS ══════════ */
+.kpi-grid{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;margin-bottom:18px}
+@media(max-width:1400px){.kpi-grid{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:900px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+.kpi-card{
+  background:var(--white);border-radius:var(--r12);padding:14px 16px;
+  border:1px solid var(--g200);box-shadow:var(--sh-sm);
+  transition:transform .18s,box-shadow .18s;cursor:pointer;position:relative;overflow:hidden;
+}
+.kpi-card:hover{transform:translateY(-2px);box-shadow:var(--sh-md)}
+.kpi-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;border-radius:0 0 var(--r12) var(--r12)}
+.kpi-card.blue::after{background:linear-gradient(90deg,var(--brand),var(--brand-lt))}
+.kpi-card.green::after{background:linear-gradient(90deg,var(--emerald),var(--emerald-lt))}
+.kpi-card.amber::after{background:linear-gradient(90deg,var(--amber),var(--amber-lt))}
+.kpi-card.rose::after{background:linear-gradient(90deg,var(--rose),var(--rose-lt))}
+.kpi-card.violet::after{background:linear-gradient(90deg,var(--violet),#A855F7)}
+.kpi-card.teal::after{background:linear-gradient(90deg,var(--teal),#22D3EE)}
+.kpi-card.gold::after{background:linear-gradient(90deg,var(--gold),var(--gold-lt))}
+.kpi-card.navy::after{background:linear-gradient(90deg,var(--navy-600),var(--navy-400))}
+.kpi-label{font-size:10px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;display:flex;align-items:center;gap:5px}
+.kpi-val{font-size:22px;font-weight:800;color:var(--g800);letter-spacing:-.5px;line-height:1}
+.kpi-val.mono{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:600}
+.kpi-val.sm{font-size:17px}
+.kpi-delta{display:flex;align-items:center;gap:3px;margin-top:5px;font-size:10px;font-weight:700}
+.kpi-delta.up{color:var(--emerald)}
+.kpi-delta.down{color:var(--rose)}
+.kpi-delta.warn{color:var(--amber)}
+.kpi-icon{position:absolute;right:12px;top:12px;font-size:22px;opacity:.12}
+.kpi-card.blue .kpi-icon{color:var(--brand)}
+.kpi-card.green .kpi-icon{color:var(--emerald)}
+.kpi-card.amber .kpi-icon{color:var(--amber)}
+.kpi-card.rose .kpi-icon{color:var(--rose)}
+.kpi-card.violet .kpi-icon{color:var(--violet)}
+.kpi-card.teal .kpi-icon{color:var(--teal)}
+.kpi-card.gold .kpi-icon{color:var(--gold)}
+.kpi-card.navy .kpi-icon{color:var(--navy-500)}
+
+/* ══════════ WORKFLOW PIPELINE ══════════ */
+.pipeline{background:var(--white);border-radius:var(--r16);border:1px solid var(--g200);box-shadow:var(--sh-sm);margin-bottom:18px;overflow:hidden}
+.pipeline-header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--g100);background:linear-gradient(135deg,var(--navy-800),var(--navy-700))}
+.pipeline-header h3{color:#fff;font-size:13px;font-weight:800;letter-spacing:-.2px}
+.pipeline-header .ph-sub{color:rgba(255,255,255,.4);font-size:11px;margin-left:auto}
+.pipe-stages{display:flex;align-items:stretch;overflow-x:auto;padding:0}
+.pipe-stage{
+  flex:1;min-width:110px;padding:14px 12px;border-right:1px solid var(--g150);
+  position:relative;transition:background .18s;cursor:pointer;
+}
+.pipe-stage:last-child{border-right:none}
+.pipe-stage:hover{background:var(--g50)}
+.pipe-stage::after{
+  content:'›';position:absolute;right:-10px;top:50%;transform:translateY(-50%);
+  font-size:18px;color:var(--g300);z-index:1;pointer-events:none;
+}
+.pipe-stage:last-child::after{display:none}
+.ps-name{font-size:10px;font-weight:800;color:var(--g500);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.ps-count{font-size:20px;font-weight:800;color:var(--g800);letter-spacing:-.5px}
+.ps-owner{font-size:10px;color:var(--g400);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps-tat{display:flex;align-items:center;gap:4px;margin-top:5px}
+.ps-tat-bar{flex:1;height:3px;background:var(--g200);border-radius:2px;overflow:hidden}
+.ps-tat-fill{height:100%;border-radius:2px;transition:width .5s ease}
+.ps-tat-label{font-size:9px;font-weight:700;white-space:nowrap}
+.pipe-stage.breach .ps-count{color:var(--rose)}
+.pipe-stage.breach .ps-name{color:var(--rose)}
+.pipe-stage.warn .ps-count{color:var(--amber)}
+.pipe-stage.ok .ps-count{color:var(--emerald)}
+.pipe-stage.active-stage{background:var(--brand-dim)}
+.pipe-stage.active-stage .ps-name{color:var(--brand)}
+.pipe-stage.active-stage .ps-count{color:var(--brand)}
+
+/* ══════════ TWO-COLUMN LAYOUT ══════════ */
+.two-col{display:grid;grid-template-columns:1fr 320px;gap:16px;margin-bottom:18px;align-items:start}
+@media(max-width:1200px){.two-col{grid-template-columns:1fr}}
+
+/* ══════════ APPLICATION TABLE ══════════ */
+.table-card{background:var(--white);border-radius:var(--r16);border:1px solid var(--g200);box-shadow:var(--sh-sm);overflow:hidden}
+.table-toolbar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--g150)}
+.table-toolbar h3{font-size:13px;font-weight:800;color:var(--g800)}
+.tt-filters{display:flex;gap:6px;flex-wrap:wrap}
+.tt-filter{padding:4px 11px;border-radius:20px;border:1.5px solid var(--g200);background:none;color:var(--g500);font-size:11px;font-weight:700;cursor:pointer;transition:all .15s;font-family:'Plus Jakarta Sans',sans-serif}
+.tt-filter:hover{border-color:var(--brand);color:var(--brand)}
+.tt-filter.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tt-spacer{flex:1}
+.tt-search{display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--g50);border:1.5px solid var(--g200);border-radius:var(--r8);font-size:12px;color:var(--g400)}
+.tt-search input{border:none;background:none;outline:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;color:var(--g700);width:140px}
+.tt-btn{padding:6px 14px;border-radius:var(--r8);border:1.5px solid var(--g200);background:none;color:var(--g600);font-size:11px;font-weight:700;cursor:pointer;transition:all .15s;font-family:'Plus Jakarta Sans',sans-serif;display:flex;align-items:center;gap:4px}
+.tt-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-dim)}
+
+.tbl-wrap{overflow-x:auto;max-height:420px;overflow-y:auto}
+table{width:100%;border-collapse:collapse;min-width:1400px}
+thead th{
+  padding:10px 14px;font-size:10px;font-weight:800;color:var(--g500);
+  text-transform:uppercase;letter-spacing:.5px;background:var(--g50);
+  border-bottom:2px solid var(--g200);white-space:nowrap;position:sticky;top:0;z-index:10;text-align:left;
+}
+thead th:first-child{border-left:none}
+tbody tr{border-bottom:1px solid var(--g100);transition:background .15s;cursor:pointer}
+tbody tr:hover{background:#F5F9FF}
+tbody tr:last-child{border-bottom:none}
+tbody td{padding:11px 14px;font-size:12px;color:var(--g700);white-space:nowrap;vertical-align:middle}
+.td-ref{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--brand);font-weight:600}
+.td-name{font-weight:700;color:var(--g800)}
+.td-name .sub{font-size:10px;color:var(--g400);font-weight:500}
+.cust-type{display:inline-flex;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700}
+.cust-type.ind{background:var(--brand-dim);color:var(--brand)}
+.cust-type.biz{background:var(--gold-dim);color:var(--gold)}
+.cust-type.corp{background:var(--violet-dim);color:var(--violet)}
+.amt-cell{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;color:var(--g800)}
+.amt-cell .sanc{font-size:10px;color:var(--emerald);display:block}
+.stage-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.stage-badge.leadgen{background:var(--g100);color:var(--g600)}
+.stage-badge.kyc{background:var(--teal-dim);color:var(--teal)}
+.stage-badge.credit{background:var(--brand-dim);color:var(--brand)}
+.stage-badge.financial{background:var(--violet-dim);color:var(--violet)}
+.stage-badge.cam{background:var(--amber-dim);color:var(--amber)}
+.stage-badge.approval{background:var(--gold-dim);color:var(--gold)}
+.stage-badge.docexec{background:var(--emerald-dim);color:var(--emerald)}
+.stage-badge.charges{background:#FFF7F0;color:#EA580C}
+.stage-badge.disburse{background:#F0FDF4;color:#16A34A}
+.stage-badge.closed{background:var(--g100);color:var(--g500)}
+.status-badge{display:inline-flex;padding:3px 10px;border-radius:20px;font-size:10.5px;font-weight:800}
+.status-badge.new{background:var(--g100);color:var(--g600);border:1.5px solid var(--g200)}
+.status-badge.inprog{background:#EFF6FF;color:var(--brand);border:1.5px solid #BFDBFE}
+.status-badge.pending-appr{background:var(--amber-dim);color:var(--amber);border:1.5px solid #FCD34D}
+.status-badge.cam-pend{background:var(--violet-dim);color:var(--violet);border:1.5px solid #C4B5FD}
+.status-badge.sanctioned{background:var(--emerald-dim);color:var(--emerald);border:1.5px solid #6EE7B7}
+.status-badge.disbursed{background:#F0FDF4;color:#16A34A;border:1.5px solid #86EFAC}
+.status-badge.rejected{background:var(--rose-dim);color:var(--rose);border:1.5px solid #FECACA}
+.status-badge.hold{background:var(--gold-dim);color:var(--gold);border:1.5px solid #FDE68A}
+.emp-cell{display:flex;align-items:center;gap:6px}
+.emp-av{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#fff;flex-shrink:0}
+.emp-name{font-size:11px;color:var(--g600);font-weight:600}
+.tat-cell .tat-time{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700}
+.tat-cell .tat-bar{height:3px;background:var(--g200);border-radius:2px;margin-top:3px;overflow:hidden}
+.tat-cell .tat-fill{height:100%;border-radius:2px;transition:width .5s}
+.tat-cell.ok .tat-time{color:var(--emerald)}
+.tat-cell.warn .tat-time{color:var(--amber)}
+.tat-cell.breach .tat-time{color:var(--rose)}
+.tat-cell.ok .tat-fill{background:var(--emerald)}
+.tat-cell.warn .tat-fill{background:var(--amber)}
+.tat-cell.breach .tat-fill{background:var(--rose)}
+.sla-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.sla-dot.ok{background:var(--emerald)}
+.sla-dot.warn{background:var(--amber)}
+.sla-dot.breach{background:var(--rose);animation:pulse 1.5s infinite}
+.ts-cell{font-size:10.5px;color:var(--g400)}
+.action-btns{display:flex;gap:4px}
+.act-btn{width:28px;height:28px;border-radius:var(--r6);border:1.5px solid var(--g200);background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s}
+.act-btn:hover{background:var(--brand-dim);border-color:var(--brand)}
+.priority-flag{display:inline-flex;width:18px;height:18px;border-radius:4px;align-items:center;justify-content:center;font-size:9px;font-weight:800;margin-right:4px}
+.priority-flag.high{background:var(--rose-dim);color:var(--rose)}
+.priority-flag.med{background:var(--amber-dim);color:var(--amber)}
+.priority-flag.low{background:var(--emerald-dim);color:var(--emerald)}
+
+/* ══════════ RIGHT PANEL ══════════ */
+.right-panel{display:flex;flex-direction:column;gap:14px}
+
+/* PROCESS MONITOR */
+.monitor-card{background:var(--white);border-radius:var(--r16);border:1px solid var(--g200);box-shadow:var(--sh-sm);overflow:hidden}
+.mc-header{padding:13px 16px;border-bottom:1px solid var(--g100);display:flex;align-items:center;gap:8px}
+.mc-header h4{font-size:12px;font-weight:800;color:var(--g800);flex:1}
+.mc-header .mc-badge{padding:2px 8px;border-radius:8px;background:var(--rose-dim);color:var(--rose);font-size:10px;font-weight:800}
+.mc-header .mc-badge.ok{background:var(--emerald-dim);color:var(--emerald)}
+.monitor-row{display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--g100)}
+.monitor-row:last-child{border-bottom:none}
+.mr-icon{width:28px;height:28px;border-radius:var(--r8);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0}
+.mr-info{flex:1;min-width:0}
+.mr-label{font-size:10px;font-weight:700;color:var(--g500);text-transform:uppercase;letter-spacing:.4px}
+.mr-val{font-size:12px;font-weight:700;color:var(--g800);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-val .sub{font-size:10px;color:var(--g400);font-weight:500}
+.mr-status{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px}
+.mr-status.done{background:var(--emerald-dim);color:var(--emerald)}
+.mr-status.pending{background:var(--amber-dim);color:var(--amber)}
+.mr-status.waiting{background:var(--g100);color:var(--g500)}
+.mr-status.urgent{background:var(--rose-dim);color:var(--rose)}
+
+/* NEW APP CARDS */
+.new-app-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:18px}
+@media(max-width:1200px){.new-app-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.new-app-grid{grid-template-columns:repeat(2,1fr)}}
+.new-app-card{
+  background:var(--white);border-radius:var(--r12);border:1.5px solid var(--g200);
+  padding:14px;cursor:pointer;transition:all .2s;text-align:center;
+  box-shadow:var(--sh-xs);
+}
+.new-app-card:hover{border-color:var(--brand);box-shadow:var(--sh-md);transform:translateY(-2px)}
+.new-app-card:hover .nac-icon{transform:scale(1.1)}
+.nac-icon{font-size:28px;margin-bottom:8px;transition:transform .2s;display:block}
+.nac-title{font-size:11.5px;font-weight:800;color:var(--g800);margin-bottom:2px}
+.nac-sub{font-size:10px;color:var(--g400)}
+.nac-badge{display:inline-flex;padding:2px 8px;border-radius:8px;font-size:9px;font-weight:800;margin-top:6px;text-transform:uppercase;letter-spacing:.4px}
+.nac-badge.ind{background:var(--brand-dim);color:var(--brand)}
+.nac-badge.biz{background:var(--gold-dim);color:var(--gold)}
+.nac-badge.lap{background:var(--violet-dim);color:var(--violet)}
+.nac-badge.gold{background:#FFF7E6;color:#B45309}
+.nac-badge.fd{background:var(--teal-dim);color:var(--teal)}
+.nac-badge.corp{background:var(--rose-dim);color:var(--rose)}
+
+/* ══════════ TASK MANAGEMENT ══════════ */
+.task-card{background:var(--white);border-radius:var(--r16);border:1px solid var(--g200);box-shadow:var(--sh-sm);overflow:hidden;margin-bottom:18px}
+.task-tab-nav{display:flex;border-bottom:2px solid var(--g200);padding:0 18px;gap:0}
+.task-tab{
+  padding:12px 18px;font-size:12.5px;font-weight:700;color:var(--g400);
+  cursor:pointer;border:none;background:none;border-bottom:2.5px solid transparent;
+  margin-bottom:-2px;transition:all .15s;font-family:'Plus Jakarta Sans',sans-serif;
+  display:flex;align-items:center;gap:7px;
+}
+.task-tab:hover{color:var(--g700)}
+.task-tab.active{color:var(--brand);border-bottom-color:var(--brand)}
+.task-tab .tc{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800}
+.task-tab.active .tc{background:var(--brand);color:#fff}
+.task-tab:not(.active) .tc{background:var(--g200);color:var(--g600)}
+.task-pane{display:none;padding:0}
+.task-pane.active{display:block;animation:fadeUp .2s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.task-row{
+  display:grid;
+  grid-template-columns:24px 110px 130px 120px 100px 110px 100px 80px 1fr 90px;
+  align-items:center;gap:10px;
+  padding:10px 18px;border-bottom:1px solid var(--g100);transition:background .15s;
+}
+.task-row:last-child{border-bottom:none}
+.task-row:hover{background:var(--g50)}
+.task-head{grid-template-columns:24px 110px 130px 120px 100px 110px 100px 80px 1fr 90px;background:var(--g50);border-bottom:2px solid var(--g200)}
+.task-head span{font-size:10px;font-weight:800;color:var(--g500);text-transform:uppercase;letter-spacing:.5px}
+.timer-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:3px 9px;border-radius:10px;font-family:'JetBrains Mono',monospace;
+  font-size:11px;font-weight:700;
+}
+.timer-badge.running{background:var(--brand-dim);color:var(--brand)}
+.timer-badge.warn{background:var(--amber-dim);color:var(--amber)}
+.timer-badge.breach{background:var(--rose-dim);color:var(--rose)}
+.timer-badge.done{background:var(--emerald-dim);color:var(--emerald)}
+.tat-consumed{font-size:11px;font-weight:700;color:var(--g600)}
+.remarks-cell{font-size:11px;color:var(--g500);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+
+/* ══════════ HQ CONTROL PANEL ══════════ */
+.hq-panel{background:linear-gradient(135deg,var(--navy-900) 0%,var(--navy-800) 60%,var(--navy-700) 100%);border-radius:var(--r16);border:1px solid rgba(255,255,255,.06);box-shadow:var(--sh-lg);overflow:hidden;margin-bottom:18px}
+.hq-header{display:flex;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.06)}
+.hq-header h3{color:#fff;font-size:14px;font-weight:800;letter-spacing:-.2px;flex:1}
+.hq-header .hq-badge{padding:4px 12px;border-radius:20px;background:rgba(200,151,26,.15);border:1px solid rgba(200,151,26,.3);color:var(--gold-lt);font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.4px}
+.hq-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+@media(max-width:1100px){.hq-grid{grid-template-columns:repeat(2,1fr)}}
+.hq-card{padding:18px 20px;border-right:1px solid rgba(255,255,255,.05);border-bottom:1px solid rgba(255,255,255,.05)}
+.hq-card:nth-child(4n){border-right:none}
+.hq-card-label{font-size:10px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.branch-rows{display:flex;flex-direction:column;gap:6px}
+.branch-row{display:flex;align-items:center;gap:8px}
+.br-code{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;color:var(--brand-lt);width:36px;flex-shrink:0}
+.br-name{font-size:11px;color:rgba(255,255,255,.6);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br-count{font-size:11px;font-weight:800;color:rgba(255,255,255,.85);width:24px;text-align:right;flex-shrink:0}
+.br-bar{flex:1;height:4px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.br-bar-fill{height:100%;border-radius:2px}
+.br-tat{font-size:10px;font-weight:700;width:32px;text-align:right;flex-shrink:0}
+.hq-sanc-queue{display:flex;flex-direction:column;gap:8px}
+.sq-item{display:flex;align-items:center;gap:10px;padding:8px 10px;background:rgba(255,255,255,.04);border-radius:var(--r8);border:1px solid rgba(255,255,255,.06)}
+.sq-ref{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--brand-lt);flex-shrink:0}
+.sq-name{font-size:11px;color:rgba(255,255,255,.7);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sq-amt{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--gold-lt);flex-shrink:0}
+.sq-status{padding:2px 7px;border-radius:8px;font-size:9px;font-weight:800;flex-shrink:0}
+.sq-status.waiting{background:rgba(251,191,36,.15);color:#FBBF24;border:1px solid rgba(251,191,36,.2)}
+.sq-status.today{background:rgba(26,86,219,.2);color:#60A5FA;border:1px solid rgba(59,130,246,.25)}
+.sq-status.urgent{background:rgba(220,38,38,.2);color:#F87171;border:1px solid rgba(220,38,38,.25)}
+.hq-heatmap{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.heat-cell{padding:8px 10px;border-radius:var(--r8);text-align:center;cursor:pointer;transition:opacity .15s}
+.heat-cell:hover{opacity:.85}
+.heat-cell .hc-code{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:700;color:rgba(255,255,255,.5);margin-bottom:3px}
+.heat-cell .hc-val{font-size:13px;font-weight:800;color:#fff}
+.heat-cell .hc-label{font-size:9px;color:rgba(255,255,255,.45);margin-top:1px}
+.heat-ok{background:rgba(5,150,105,.2);border:1px solid rgba(5,150,105,.25)}
+.heat-warn{background:rgba(217,119,6,.2);border:1px solid rgba(217,119,6,.25)}
+.heat-breach{background:rgba(220,38,38,.2);border:1px solid rgba(220,38,38,.25)}
+
+/* ══════════ BUSINESS DOCS SECTION ══════════ */
+.biz-docs-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-bottom:18px}
+@media(max-width:1300px){.biz-docs-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:800px){.biz-docs-grid{grid-template-columns:repeat(3,1fr)}}
+.biz-doc-card{
+  background:var(--white);border-radius:var(--r12);border:1.5px solid var(--g200);
+  padding:14px;text-align:center;cursor:pointer;transition:all .2s;box-shadow:var(--sh-xs);
+}
+.biz-doc-card:hover{border-color:var(--brand);box-shadow:var(--sh-md);transform:translateY(-1px)}
+.bdc-icon{font-size:24px;margin-bottom:6px;display:block}
+.bdc-title{font-size:11px;font-weight:800;color:var(--g800);margin-bottom:2px}
+.bdc-sub{font-size:9.5px;color:var(--g400);line-height:1.4}
+.bdc-status{display:inline-flex;align-items:center;gap:3px;margin-top:6px;padding:2px 8px;border-radius:8px;font-size:9px;font-weight:800}
+.bdc-status.ok{background:var(--emerald-dim);color:var(--emerald)}
+.bdc-status.pend{background:var(--amber-dim);color:var(--amber)}
+.bdc-status.req{background:var(--g100);color:var(--g500)}
+
+/* ══════════ BOTTOM GRID ══════════ */
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:18px}
+@media(max-width:1100px){.bottom-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.bottom-grid{grid-template-columns:1fr}}
+.mini-card{background:var(--white);border-radius:var(--r16);border:1px solid var(--g200);box-shadow:var(--sh-sm);overflow:hidden}
+.mini-header{padding:12px 16px;border-bottom:1px solid var(--g100);display:flex;align-items:center;gap:8px}
+.mini-header h4{font-size:12px;font-weight:800;color:var(--g800);flex:1}
+.mini-header .view-all{font-size:11px;color:var(--brand);font-weight:700;cursor:pointer;text-decoration:none}
+.alert-row{display:flex;align-items:flex-start;gap:10px;padding:10px 16px;border-bottom:1px solid var(--g100)}
+.alert-row:last-child{border-bottom:none}
+.alert-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.alert-dot.breach{background:var(--rose);animation:pulse 1.5s infinite}
+.alert-dot.warn{background:var(--amber)}
+.alert-dot.info{background:var(--brand)}
+.alert-text{font-size:11.5px;color:var(--g700);line-height:1.4}
+.alert-time{font-size:10px;color:var(--g400);margin-top:2px}
+.approval-row{display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--g100)}
+.approval-row:last-child{border-bottom:none}
+.ar-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0}
+.ar-info{flex:1;min-width:0}
+.ar-name{font-size:12px;font-weight:700;color:var(--g800)}
+.ar-role{font-size:10px;color:var(--g400)}
+.ar-status{display:flex;align-items:center;gap:4px;padding:3px 9px;border-radius:10px;font-size:10px;font-weight:800}
+.ar-status.approved{background:var(--emerald-dim);color:var(--emerald)}
+.ar-status.pending{background:var(--amber-dim);color:var(--amber)}
+.ar-status.waiting{background:var(--g100);color:var(--g500)}
+.workload-item{display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid var(--g100)}
+.workload-item:last-child{border-bottom:none}
+.wl-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#fff;flex-shrink:0}
+.wl-info{flex:1}
+.wl-name{font-size:12px;font-weight:700;color:var(--g800)}
+.wl-role{font-size:10px;color:var(--g400)}
+.wl-bar-wrap{display:flex;align-items:center;gap:6px}
+.wl-bar{flex:1;height:4px;background:var(--g200);border-radius:2px;overflow:hidden}
+.wl-bar-fill{height:100%;border-radius:2px}
+.wl-count{font-size:11px;font-weight:800;min-width:20px;text-align:right}
+
+/* ══════════ SCROLLBAR & MISC ══════════ */
+.fade-in{animation:fadeUp .25s ease forwards}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:8px;font-size:10px;font-weight:700}
+.chip.new{background:var(--g100);color:var(--g600)}
+.chip.active{background:var(--brand-dim);color:var(--brand)}
+
+/* ══════════ FOOTER STATUS BAR ══════════ */
+.status-bar{
+  position:fixed;bottom:0;left:56px;right:0;height:28px;
+  background:var(--navy-900);border-top:1px solid rgba(255,255,255,.06);
+  display:flex;align-items:center;padding:0 20px;gap:20px;z-index:200;
+}
+.sb-item{display:flex;align-items:center;gap:5px;font-size:10px;color:rgba(255,255,255,.35);font-weight:600}
+.sb-item .dot{width:5px;height:5px;border-radius:50%}
+.sb-item.ok .dot{background:var(--emerald-lt)}
+.sb-item.warn .dot{background:var(--amber-lt)}
+.sb-item.err .dot{background:var(--rose-lt)}
+.sb-item span{color:rgba(255,255,255,.55)}
+</style>
+</head>
+<body>
+
+<!-- ══════════ TOP HEADER ══════════ -->
+<header class="topbar">
+  <a class="logo-wrap" href="#">
+    <div class="logo-mark">LOS</div>
+    <div class="logo-text">
+      <div class="los">LOS·<span>Stream</span></div>
+      <div class="sub">Loan Origination System v3.2</div>
+    </div>
+  </a>
+  <div class="tb-sep"></div>
+  <div class="tb-org">
+    <div class="name">Godavari Urban Credit Cooperative Society Ltd.</div>
+    <div class="type">Multistate Credit Co-op Society · NABARD Registered</div>
+  </div>
+  <div class="tb-spacer"></div>
+  <div class="sla-pill"><span class="dot"></span> SLA Health: 94.3%</div>
+  <div class="tb-sep"></div>
+  <div class="tb-clock">
+    <div class="time" id="live-clock">--:--:--</div>
+    <div class="date" id="live-date">Loading…</div>
+  </div>
+  <div class="tb-notif">🔔<span class="badge">7</span></div>
+  <div class="tb-user">
+    <div class="tb-user-av">RK</div>
+    <div class="tb-user-info">
+      <div class="uname">Rahul Kulkarni</div>
+      <div class="urole">Branch Manager · VIJAYWADA-1</div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ SUB-HEADER ══════════ -->
+<div class="subbar">
+  <div class="branch-tag"><span class="label">Branch</span><span class="val mono">VIJ35</span></div>
+  <div class="branch-tag"><span class="label">Region</span><span class="val">ANDHRA · HQ NANDED</span></div>
+  <div class="branch-tag"><span class="label">Role</span><span class="val">Branch Manager</span></div>
+  <div class="sb-search-wrap">
+    <div class="sb-search" style="flex:1">
+      <span class="si">🔍</span>
+      <input type="text" placeholder="Search by Name, Ref ID, Mobile, PAN, Aadhaar, GSTIN…">
+    </div>
+    <div class="search-types" style="display:flex;gap:4px;margin-left:8px;flex-shrink:0">
+      <button class="search-type-pill active">Mobile</button>
+      <button class="search-type-pill">PAN</button>
+      <button class="search-type-pill">Aadhaar</button>
+      <button class="search-type-pill">Ref ID</button>
+      <button class="search-type-pill">GSTIN</button>
+    </div>
+  </div>
+  <div class="new-app-ctas">
+    <button class="cta-btn primary">＋ New Individual</button>
+    <button class="cta-btn ghost">＋ Business Loan</button>
+    <button class="cta-btn ghost">＋ Corporate / NI</button>
+  </div>
+</div>
+
+<!-- ══════════ SHELL ══════════ -->
+<div class="shell">
+
+<!-- LEFT NAV -->
+<nav class="left-nav">
+  <button class="nav-item active"><span class="ni">📊</span><span class="nav-label">Dashboard</span></button>
+  <button class="nav-item"><span class="ni">📋</span><span class="nav-label">Applications</span></button>
+  <button class="nav-item"><span class="ni">✅</span><span class="nav-label">My Tasks</span></button>
+  <button class="nav-item"><span class="ni">👤</span><span class="nav-label">Customers</span></button>
+  <button class="nav-item"><span class="ni">📁</span><span class="nav-label">Documents</span></button>
+  <button class="nav-item"><span class="ni">🏦</span><span class="nav-label">Sanction</span></button>
+  <button class="nav-item"><span class="ni">💸</span><span class="nav-label">Disbursement</span></button>
+  <button class="nav-item"><span class="ni">📈</span><span class="nav-label">Reports</span></button>
+  <button class="nav-item"><span class="ni">🏢</span><span class="nav-label">HQ Monitor</span></button>
+  <div class="nav-spacer"></div>
+  <button class="nav-item"><span class="ni">⚙️</span><span class="nav-label">Settings</span></button>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- ══ KPI CARDS ══ -->
+  <div class="sec-title" style="margin-bottom:10px">
+    <h2>Today's Snapshot</h2>
+    <span class="badge">Live</span>
+    <div class="line"></div>
+    <button class="action">View All Reports →</button>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi-card blue">
+      <div class="kpi-icon">📋</div>
+      <div class="kpi-label">Total Today</div>
+      <div class="kpi-val">113</div>
+      <div class="kpi-delta up">↑ 12 from yesterday</div>
+    </div>
+    <div class="kpi-card teal">
+      <div class="kpi-icon">🆕</div>
+      <div class="kpi-label">New Applications</div>
+      <div class="kpi-val">28</div>
+      <div class="kpi-delta up">↑ 6 since 9 AM</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-icon">⏳</div>
+      <div class="kpi-label">Pending</div>
+      <div class="kpi-val">32</div>
+      <div class="kpi-delta warn">⚠ 4 SLA breach risk</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-icon">✅</div>
+      <div class="kpi-label">Completed</div>
+      <div class="kpi-val">72</div>
+      <div class="kpi-delta up">↑ 8 today</div>
+    </div>
+    <div class="kpi-card rose">
+      <div class="kpi-icon">❌</div>
+      <div class="kpi-label">Rejected</div>
+      <div class="kpi-val">5</div>
+      <div class="kpi-delta down">↓ 2 from avg</div>
+    </div>
+    <div class="kpi-card violet">
+      <div class="kpi-icon">🏛</div>
+      <div class="kpi-label">Sanctioned</div>
+      <div class="kpi-val">18</div>
+      <div class="kpi-delta up">↑ 3 today</div>
+    </div>
+    <div class="kpi-card gold">
+      <div class="kpi-icon">💰</div>
+      <div class="kpi-label">Total Sanctioned</div>
+      <div class="kpi-val mono sm">₹3.55 Cr</div>
+      <div class="kpi-delta up">↑ ₹42L today</div>
+    </div>
+    <div class="kpi-card navy">
+      <div class="kpi-icon">🚀</div>
+      <div class="kpi-label">Disbursed Amount</div>
+      <div class="kpi-val mono sm">₹1.17 Cr</div>
+      <div class="kpi-delta up">↑ ₹18L today</div>
+    </div>
+    <div class="kpi-card teal">
+      <div class="kpi-icon">⏱</div>
+      <div class="kpi-label">Avg TAT</div>
+      <div class="kpi-val">3.2d</div>
+      <div class="kpi-delta up">↓ 0.4d improved</div>
+    </div>
+    <div class="kpi-card rose">
+      <div class="kpi-icon">🚨</div>
+      <div class="kpi-label">SLA Breached</div>
+      <div class="kpi-val">4</div>
+      <div class="kpi-delta down">↑ 2 new breaches</div>
+    </div>
+  </div>
+
+  <!-- ══ WORKFLOW PIPELINE ══ -->
+  <div class="sec-title">
+    <h2>Loan Pipeline Tracker</h2>
+    <span class="badge">Live Stages</span>
+    <div class="line"></div>
+    <button class="action">Stage Drill-Down →</button>
+  </div>
+  <div class="pipeline">
+    <div class="pipeline-header">
+      <span style="font-size:14px">🔄</span>
+      <h3>End-to-End Origination Workflow — VIJ35 Branch</h3>
+      <span class="ph-sub">Last refreshed: <strong style="color:rgba(255,255,255,.7)">2 min ago</strong></span>
+    </div>
+    <div class="pipe-stages">
+      <div class="pipe-stage ok" onclick="highlightStage(this)">
+        <div class="ps-name">Lead Gen</div>
+        <div class="ps-count">14</div>
+        <div class="ps-owner">RM Team</div>
+        <div class="ps-tat"><div class="ps-tat-bar"><div class="ps-tat-fill" style="width:30%;background:var(--emerald)"></div></div><span class="ps-tat-label" style="color:var(--emerald)">0.5d</span></div>
+      </div>
+      <div class="pipe-stage ok" onclick="highlightStage(this)">
+        <div class="ps-name">KYC</div>
+        <div class="ps-count">9</div>
+        <div class="ps-owner">Ops Team</div>
+        <div class="ps-tat"><div class="ps-tat-bar"><div class="ps-tat-fill" style="width:40%;background:var(--emerald)"></div></div><span class="ps-tat-label" style="color:var(--emerald)">0.8d</span></div>
+      </div>
+      <div class="pipe-stage active-stage" onclick="highlightStage(this)">
+        <div class="ps-name">Credit</div>
+        <div class="ps-count">11</div>
+        <div class="ps-owner">Credit Officer</div>
+        <div class="ps-tat"><div class="ps-tat-bar"><div class="ps-tat-fill" style="width:55%;background:var(--brand)"></div></div><span class="ps-tat-label" style="color:var(--brand)">1.2d</span></div>
+      </div>
+      <div class="pipe-stage warn" onclick="highlightStage(this)">
+        <div class="ps-name">Financial</div>
+        <div class="ps-count">7</div>
+        <div class="ps-owner">CA / Analyst</div>
+        <div class="ps-tat"><div class="ps-tat-bar"><div class="ps-tat-fill" style="width:65%;background:var(--amber)"></div></div><span class="ps-tat-label" style="color:var(--amber)">1.8d</span></div>
+      </div>
+      <div class="pipe-stage warn" onclick="highlightStage(this)">
+        <div class="ps-name">CAM</div>
+        <div class="ps-count">6</div>
+        <div class="ps-owner">CAM Officer</div>
+        <div class="ps-tat"><div class="ps-tat-bar"><div class="ps-tat-fill" style="width:70%;background:var(--amber)"></div></div><span class="ps-tat-label" style="color:var(--amber)">2.1d</span></div>
+      </div>
+      <div class="pipe-stage breach" onclick="highlightStage(this)">
+        <div class="ps-name">Approval</div>
+        <div class="ps-count">4</div>
+        <div class="ps-owner">Sanction Auth.</div>
+        <div class="ps-tat"><div class="ps-tat-bar"><div class="ps-tat-fill" style="width:88%;background:var(--rose)"></div></div><span class="ps-tat-label" style="color:var(--rose)">3.4d⚠</span></div>
+      </div>
+      <div class="pipe-stage ok" onclick="highlightStage(this)">
+        <div class="ps-name">Doc Execution</div>
+        <div class="ps-count">5</div>
+        <div class="ps-owner">Ops / Legal</div>
+        <div class="ps-tat"><div class="ps-tat-bar"><div class="ps-tat-fill" style="width:35%;background:var(--emerald)"></div></div><span class="ps-tat-label" style="color:var(--emerald)">0.6d</span></div>
+      </div>
+      <div class="pipe-stage ok" onclick="highlightStage(this)">
+        <div class="ps-name">Charges</div>
+        <div class="ps-count">3</div>
+        <div class="ps-owner">Cashier / Ops</div>
+        <div class="ps-tat"><div class="ps-tat-bar"><div class="ps-tat-fill" style="width:20%;background:var(--emerald)"></div></div><span class="ps-tat-label" style="color:var(--emerald)">0.3d</span></div>
+      </div>
+      <div class="pipe-stage ok" onclick="highlightStage(this)">
+        <div class="ps-name">Disbursement</div>
+        <div class="ps-count">8</div>
+        <div class="ps-owner">Disb. Team</div>
+        <div class="ps-tat"><div class="ps-tat-bar"><div class="ps-tat-fill" style="width:25%;background:var(--emerald)"></div></div><span class="ps-tat-label" style="color:var(--emerald)">0.5d</span></div>
+      </div>
+      <div class="pipe-stage ok" onclick="highlightStage(this)" style="border-right:none">
+        <div class="ps-name">Closed</div>
+        <div class="ps-count">72</div>
+        <div class="ps-owner">Completed</div>
+        <div class="ps-tat"><div class="ps-tat-bar"><div class="ps-tat-fill" style="width:100%;background:var(--emerald)"></div></div><span class="ps-tat-label" style="color:var(--emerald)">✓</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ NEW APPLICATION QUICK-CREATE ══ -->
+  <div class="sec-title">
+    <h2>New Application</h2>
+    <span class="badge">Quick Start</span>
+    <div class="line"></div>
+  </div>
+  <div class="new-app-grid">
+    <div class="new-app-card" onclick="alert('Opening Individual Loan Application…')">
+      <span class="nac-icon">👤</span>
+      <div class="nac-title">Individual Loan</div>
+      <div class="nac-sub">Personal / Salaried / Self-Employed</div>
+      <span class="nac-badge ind">Individual</span>
+    </div>
+    <div class="new-app-card" onclick="alert('Opening Business Loan Application…')">
+      <span class="nac-icon">🏭</span>
+      <div class="nac-title">Business Loan</div>
+      <div class="nac-sub">MSME / Proprietorship / Partnership</div>
+      <span class="nac-badge biz">Business</span>
+    </div>
+    <div class="new-app-card" onclick="alert('Opening Corporate/NI Application…')">
+      <span class="nac-icon">🏢</span>
+      <div class="nac-title">Corporate / NI</div>
+      <div class="nac-sub">Pvt Ltd / LLP / Trust / Society</div>
+      <span class="nac-badge corp">Non-Individual</span>
+    </div>
+    <div class="new-app-card" onclick="alert('Opening LAP / Mortgage Application…')">
+      <span class="nac-icon">🏠</span>
+      <div class="nac-title">LAP / Mortgage</div>
+      <div class="nac-sub">Loan Against Property</div>
+      <span class="nac-badge lap">Secured</span>
+    </div>
+    <div class="new-app-card" onclick="alert('Opening Gold Loan Application…')">
+      <span class="nac-icon">🥇</span>
+      <div class="nac-title">Gold Loan</div>
+      <div class="nac-sub">Gold Ornaments / Jewellery</div>
+      <span class="nac-badge gold">Gold</span>
+    </div>
+    <div class="new-app-card" onclick="alert('Opening Loan vs FD Application…')">
+      <span class="nac-icon">🏦</span>
+      <div class="nac-title">Loan vs FD</div>
+      <div class="nac-sub">Against Fixed Deposit</div>
+      <span class="nac-badge fd">FD Backed</span>
+    </div>
+  </div>
+
+  <!-- ══ MAIN TABLE + RIGHT PANEL ══ -->
+  <div class="two-col">
+
+    <!-- APPLICATION MASTER TABLE -->
+    <div>
+      <div class="sec-title">
+        <h2>Application Master View</h2>
+        <span class="badge">113 Total</span>
+        <div class="line"></div>
+        <button class="action">Export ↓</button>
+      </div>
+      <div class="table-card">
+        <div class="table-toolbar">
+          <h3>All Applications</h3>
+          <div class="tt-filters">
+            <button class="tt-filter active" onclick="filterTable(this,'all')">All</button>
+            <button class="tt-filter" onclick="filterTable(this,'new')">New</button>
+            <button class="tt-filter" onclick="filterTable(this,'inprog')">In Progress</button>
+            <button class="tt-filter" onclick="filterTable(this,'sanc')">Sanctioned</button>
+            <button class="tt-filter" onclick="filterTable(this,'disb')">Disbursed</button>
+            <button class="tt-filter" onclick="filterTable(this,'rej')">Rejected</button>
+          </div>
+          <div class="tt-spacer"></div>
+          <div class="tt-search">🔍<input type="text" placeholder="Search…"></div>
+          <button class="tt-btn">⬇ Export</button>
+          <button class="tt-btn">⚙ Columns</button>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ref ID</th>
+                <th>Customer</th>
+                <th>Type</th>
+                <th>Branch</th>
+                <th>Product</th>
+                <th>Applied ₹</th>
+                <th>Sanctioned ₹</th>
+                <th>Stage</th>
+                <th>Status</th>
+                <th>Assigned</th>
+                <th>CAM Officer</th>
+                <th>Sanction Auth.</th>
+                <th>Disb. Owner</th>
+                <th>TAT</th>
+                <th>SLA</th>
+                <th>Last Updated</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="td-ref">VIJ35-PL-4198</span></td>
+                <td><div class="td-name">Amol A. Banarse<div class="sub">9876543210</div></div></td>
+                <td><span class="cust-type ind">Individual</span></td>
+                <td style="font-size:11px;font-weight:700">VIJ35</td>
+                <td style="font-size:11.5px">Personal Loan</td>
+                <td><div class="amt-cell">₹50,00,000<span class="sanc">₹48,00,000</span></div></td>
+                <td><div class="amt-cell" style="color:var(--emerald)">₹48,00,000</div></td>
+                <td><span class="stage-badge approval">🏛 Approval</span></td>
+                <td><span class="status-badge pending-appr">Pending Approval</span></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--brand)">RK</div><span class="emp-name">Rahul K.</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--violet)">PS</div><span class="emp-name">Priya S.</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--gold)">DM</div><span class="emp-name">Dir. Mane</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--teal)">AJ</div><span class="emp-name">Amit J.</span></div></td>
+                <td><div class="tat-cell breach"><div class="tat-time" id="tat-4198">04d 06h 12m</div><div class="tat-bar"><div class="tat-fill" style="width:88%"></div></div></div></td>
+                <td><span class="sla-dot breach"></span></td>
+                <td><span class="ts-cell">28/03 11:42 AM</span></td>
+                <td><div class="action-btns"><button class="act-btn" title="View">👁</button><button class="act-btn" title="Edit">✏️</button><button class="act-btn" title="Process">▶</button></div></td>
+              </tr>
+              <tr>
+                <td><span class="td-ref">VIJ35-PL-4194</span></td>
+                <td><div class="td-name">Googlewe Pvt Ltd<div class="sub">GST:27AAACG1234A1Z5</div></div></td>
+                <td><span class="cust-type biz">Business</span></td>
+                <td style="font-size:11px;font-weight:700">VIJ35</td>
+                <td style="font-size:11.5px">Personal Loan</td>
+                <td><div class="amt-cell">₹2,00,000</div></td>
+                <td><div class="amt-cell" style="color:var(--g400)">—</div></td>
+                <td><span class="stage-badge kyc">🪪 KYC</span></td>
+                <td><span class="status-badge new">New</span></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--teal)">SG</div><span class="emp-name">Sunita G.</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--g400)">—</div><span class="emp-name">Unassigned</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--g400)">—</div><span class="emp-name">Pending</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--g400)">—</div><span class="emp-name">TBD</span></div></td>
+                <td><div class="tat-cell ok"><div class="tat-time" id="tat-4194">00d 04h 18m</div><div class="tat-bar"><div class="tat-fill" style="width:15%"></div></div></div></td>
+                <td><span class="sla-dot ok"></span></td>
+                <td><span class="ts-cell">28/03 09:30 AM</span></td>
+                <td><div class="action-btns"><button class="act-btn" title="View">👁</button><button class="act-btn" title="Edit">✏️</button><button class="act-btn" title="Process">▶</button></div></td>
+              </tr>
+              <tr>
+                <td><span class="td-ref">VIJ35-PL-4191</span></td>
+                <td><div class="td-name">Google India Ltd<div class="sub">GST:27AAACG5678B1Z2</div></div></td>
+                <td><span class="cust-type corp">Corporate</span></td>
+                <td style="font-size:11px;font-weight:700">VIJ35</td>
+                <td style="font-size:11.5px">Against Deposit</td>
+                <td><div class="amt-cell">₹2,00,000</div></td>
+                <td><div class="amt-cell" style="color:var(--g400)">—</div></td>
+                <td><span class="stage-badge kyc">🪪 KYC</span></td>
+                <td><span class="status-badge new">New</span></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--emerald)">VT</div><span class="emp-name">Vijay T.</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--g400)">—</div><span class="emp-name">Unassigned</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--g400)">—</div><span class="emp-name">Pending</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--g400)">—</div><span class="emp-name">TBD</span></div></td>
+                <td><div class="tat-cell ok"><div class="tat-time" id="tat-4191">00d 06h 52m</div><div class="tat-bar"><div class="tat-fill" style="width:22%"></div></div></div></td>
+                <td><span class="sla-dot ok"></span></td>
+                <td><span class="ts-cell">28/03 07:15 AM</span></td>
+                <td><div class="action-btns"><button class="act-btn" title="View">👁</button><button class="act-btn" title="Edit">✏️</button><button class="act-btn" title="Process">▶</button></div></td>
+              </tr>
+              <tr>
+                <td><span class="td-ref">VIJ35-PL-4173</span></td>
+                <td><div class="td-name">Piyush Chandekar<div class="sub">9823401234</div></div></td>
+                <td><span class="cust-type ind">Individual</span></td>
+                <td style="font-size:11px;font-weight:700">VIJ35</td>
+                <td style="font-size:11.5px">Personal Loan</td>
+                <td><div class="amt-cell">₹2,00,00,000<span class="sanc" style="color:var(--amber)">CAM Review</span></div></td>
+                <td><div class="amt-cell" style="color:var(--g400)">Pending</div></td>
+                <td><span class="stage-badge cam">📊 CAM</span></td>
+                <td><span class="status-badge cam-pend">CAM Pending</span></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--rose)">NK</div><span class="emp-name">Neha K.</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--violet)">PS</div><span class="emp-name">Priya S.</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--g400)">—</div><span class="emp-name">Awaiting</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--g400)">—</div><span class="emp-name">TBD</span></div></td>
+                <td><div class="tat-cell warn"><div class="tat-time" id="tat-4173">02d 14h 07m</div><div class="tat-bar"><div class="tat-fill" style="width:68%"></div></div></div></td>
+                <td><span class="sla-dot warn"></span></td>
+                <td><span class="ts-cell">28/03 02:14 PM</span></td>
+                <td><div class="action-btns"><button class="act-btn" title="View">👁</button><button class="act-btn" title="Edit">✏️</button><button class="act-btn" title="Process">▶</button></div></td>
+              </tr>
+              <tr>
+                <td><span class="td-ref">VIJ35-PL-4171</span></td>
+                <td><div class="td-name">Karan Patil<div class="sub">9765432108</div></div></td>
+                <td><span class="cust-type ind">Individual</span></td>
+                <td style="font-size:11px;font-weight:700">VIJ35</td>
+                <td style="font-size:11.5px">Personal Loan</td>
+                <td><div class="amt-cell">₹5,00,000</div></td>
+                <td><div class="amt-cell" style="color:var(--g400)">—</div></td>
+                <td><span class="stage-badge leadgen">🎯 Lead Gen</span></td>
+                <td><span class="status-badge new">New</span></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--brand)">RK</div><span class="emp-name">Rahul K.</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--g400)">—</div><span class="emp-name">Unassigned</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--g400)">—</div><span class="emp-name">Pending</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--g400)">—</div><span class="emp-name">TBD</span></div></td>
+                <td><div class="tat-cell ok"><div class="tat-time" id="tat-4171">00d 01h 43m</div><div class="tat-bar"><div class="tat-fill" style="width:8%"></div></div></div></td>
+                <td><span class="sla-dot ok"></span></td>
+                <td><span class="ts-cell">28/03 03:22 PM</span></td>
+                <td><div class="action-btns"><button class="act-btn" title="View">👁</button><button class="act-btn" title="Edit">✏️</button><button class="act-btn" title="Process">▶</button></div></td>
+              </tr>
+              <tr>
+                <td><span class="td-ref">VIJ35-PL-4153</span></td>
+                <td><div class="td-name">Test Test<div class="sub">Test Entry</div></div></td>
+                <td><span class="cust-type ind">Individual</span></td>
+                <td style="font-size:11px;font-weight:700">VIJ35</td>
+                <td style="font-size:11.5px">Personal Loan</td>
+                <td><div class="amt-cell">₹1,000</div></td>
+                <td><div class="amt-cell" style="color:var(--g400)">—</div></td>
+                <td><span class="stage-badge credit">💳 Credit</span></td>
+                <td><span class="status-badge inprog">In Progress</span></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--teal)">SG</div><span class="emp-name">Sunita G.</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--violet)">PS</div><span class="emp-name">Priya S.</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--g400)">—</div><span class="emp-name">Awaiting</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--g400)">—</div><span class="emp-name">TBD</span></div></td>
+                <td><div class="tat-cell ok"><div class="tat-time" id="tat-4153">01d 02h 30m</div><div class="tat-bar"><div class="tat-fill" style="width:35%"></div></div></div></td>
+                <td><span class="sla-dot ok"></span></td>
+                <td><span class="ts-cell">28/03 10:05 AM</span></td>
+                <td><div class="action-btns"><button class="act-btn" title="View">👁</button><button class="act-btn" title="Edit">✏️</button><button class="act-btn" title="Process">▶</button></div></td>
+              </tr>
+              <tr>
+                <td><span class="td-ref">VIJ35-PL-4068</span></td>
+                <td><div class="td-name">Suresh B. Bhagat<div class="sub">9812345678</div></div></td>
+                <td><span class="cust-type ind">Individual</span></td>
+                <td style="font-size:11px;font-weight:700">VIJ35</td>
+                <td style="font-size:11.5px">Personal Loan</td>
+                <td><div class="amt-cell">₹2,00,000<span class="sanc">₹1,90,000</span></div></td>
+                <td><div class="amt-cell" style="color:var(--emerald)">₹1,90,000</div></td>
+                <td><span class="stage-badge charges">💳 Charges</span></td>
+                <td><span class="status-badge inprog">In Progress</span></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--emerald)">VT</div><span class="emp-name">Vijay T.</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--violet)">PS</div><span class="emp-name">Priya S.</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--gold)">DM</div><span class="emp-name">Dir. Mane</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--teal)">AJ</div><span class="emp-name">Amit J.</span></div></td>
+                <td><div class="tat-cell warn"><div class="tat-time" id="tat-4068">03d 08h 20m</div><div class="tat-bar"><div class="tat-fill" style="width:72%"></div></div></div></td>
+                <td><span class="sla-dot warn"></span></td>
+                <td><span class="ts-cell">26/03 09:15 AM</span></td>
+                <td><div class="action-btns"><button class="act-btn" title="View">👁</button><button class="act-btn" title="Edit">✏️</button><button class="act-btn" title="Process">▶</button></div></td>
+              </tr>
+              <tr>
+                <td><span class="td-ref">VIJ35-PL-3427</span></td>
+                <td><div class="td-name">Suyog R. Mahalle<div class="sub">9734012345</div></div></td>
+                <td><span class="cust-type ind">Individual</span></td>
+                <td style="font-size:11px;font-weight:700">VIJ35</td>
+                <td style="font-size:11.5px">Personal Loan</td>
+                <td><div class="amt-cell">₹2,00,000</div></td>
+                <td><div class="amt-cell" style="color:var(--rose)">Nil</div></td>
+                <td><span class="stage-badge closed">✗ Rejected</span></td>
+                <td><span class="status-badge rejected">Rejected</span></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--rose)">NK</div><span class="emp-name">Neha K.</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--violet)">PS</div><span class="emp-name">Priya S.</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--gold)">DM</div><span class="emp-name">Dir. Mane</span></div></td>
+                <td><div class="emp-cell"><div class="emp-av" style="background:var(--g400)">—</div><span class="emp-name">N/A</span></div></td>
+                <td><div class="tat-cell ok"><div class="tat-time">05d 02h 00m</div><div class="tat-bar"><div class="tat-fill" style="width:100%;background:var(--g300)"></div></div></div></td>
+                <td><span class="sla-dot ok" style="background:var(--g400)"></span></td>
+                <td><span class="ts-cell">02/03 04:00 PM</span></td>
+                <td><div class="action-btns"><button class="act-btn" title="View">👁</button><button class="act-btn" title="Edit">✏️</button></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="right-panel">
+
+      <!-- SANCTION & PROCESS MONITOR -->
+      <div class="monitor-card">
+        <div class="mc-header">
+          <span style="font-size:14px">🔐</span>
+          <h4>Sanction & Process Monitor</h4>
+          <span class="mc-badge">4 Pending</span>
+        </div>
+        <div class="monitor-row">
+          <div class="mr-icon" style="background:var(--brand-dim)">📝</div>
+          <div class="mr-info">
+            <div class="mr-label">CAM Prepared By</div>
+            <div class="mr-val">Priya Sharma <span class="sub">Credit Officer</span></div>
+          </div>
+          <span class="mr-status done">✓ Done</span>
+        </div>
+        <div class="monitor-row">
+          <div class="mr-icon" style="background:var(--amber-dim)">⏳</div>
+          <div class="mr-info">
+            <div class="mr-label">CAM Pending With</div>
+            <div class="mr-val">Dir. D. Mane <span class="sub">Sanction Authority</span></div>
+          </div>
+          <span class="mr-status pending">Pending</span>
+        </div>
+        <div class="monitor-row">
+          <div class="mr-icon" style="background:var(--rose-dim)">🚨</div>
+          <div class="mr-info">
+            <div class="mr-label">Sanction Pending With</div>
+            <div class="mr-val">Board Committee <span class="sub">4 cases in queue</span></div>
+          </div>
+          <span class="mr-status urgent">Urgent</span>
+        </div>
+        <div class="monitor-row">
+          <div class="mr-icon" style="background:var(--violet-dim)">🖊</div>
+          <div class="mr-info">
+            <div class="mr-label">OTP / Digital Sign</div>
+            <div class="mr-val">MD Authorization <span class="sub">2/4 completed</span></div>
+          </div>
+          <span class="mr-status pending">50%</span>
+        </div>
+        <div class="monitor-row">
+          <div class="mr-icon" style="background:var(--emerald-dim)">💸</div>
+          <div class="mr-info">
+            <div class="mr-label">Disbursement Owner</div>
+            <div class="mr-val">Amit Joshi <span class="sub">Ops · 3 disbursals today</span></div>
+          </div>
+          <span class="mr-status done">Active</span>
+        </div>
+        <div class="monitor-row">
+          <div class="mr-icon" style="background:var(--gold-dim)">🏧</div>
+          <div class="mr-info">
+            <div class="mr-label">Payout Pending</div>
+            <div class="mr-val">₹38,40,000 <span class="sub">2 cases · NEFT queued</span></div>
+          </div>
+          <span class="mr-status pending">Queued</span>
+        </div>
+      </div>
+
+      <!-- APPROVAL AUTHORITY TRACKER -->
+      <div class="monitor-card">
+        <div class="mc-header">
+          <span style="font-size:14px">👥</span>
+          <h4>Approval Authority Status</h4>
+          <span class="mc-badge ok">2 Active</span>
+        </div>
+        <div class="approval-row">
+          <div class="ar-av" style="background:var(--gold)">DM</div>
+          <div class="ar-info">
+            <div class="ar-name">Dir. D.K. Mane</div>
+            <div class="ar-role">Managing Director · HQ Nanded</div>
+          </div>
+          <span class="ar-status approved">✓ Online</span>
+        </div>
+        <div class="approval-row">
+          <div class="ar-av" style="background:var(--navy-500)">SP</div>
+          <div class="ar-info">
+            <div class="ar-name">S.P. Deshmukh</div>
+            <div class="ar-role">GM – Credit · HQ</div>
+          </div>
+          <span class="ar-status approved">✓ Online</span>
+        </div>
+        <div class="approval-row">
+          <div class="ar-av" style="background:var(--violet)">AK</div>
+          <div class="ar-info">
+            <div class="ar-name">A. Kulkarni</div>
+            <div class="ar-role">Credit Committee Member</div>
+          </div>
+          <span class="ar-status pending">⏳ Pending OTP</span>
+        </div>
+        <div class="approval-row">
+          <div class="ar-av" style="background:var(--g500)">RN</div>
+          <div class="ar-info">
+            <div class="ar-name">R. Naik</div>
+            <div class="ar-role">Credit Committee Member</div>
+          </div>
+          <span class="ar-status waiting">Offline</span>
+        </div>
+      </div>
+
+      <!-- TEAM WORKLOAD -->
+      <div class="monitor-card">
+        <div class="mc-header">
+          <span style="font-size:14px">📊</span>
+          <h4>Team Workload — VIJ35</h4>
+        </div>
+        <div class="workload-item">
+          <div class="wl-av" style="background:var(--brand)">RK</div>
+          <div class="wl-info">
+            <div class="wl-name">Rahul Kulkarni</div>
+            <div class="wl-role">Branch Manager</div>
+            <div class="wl-bar-wrap">
+              <div class="wl-bar"><div class="wl-bar-fill" style="width:60%;background:var(--brand)"></div></div>
+              <span class="wl-count" style="color:var(--brand)">6</span>
+            </div>
+          </div>
+        </div>
+        <div class="workload-item">
+          <div class="wl-av" style="background:var(--violet)">PS</div>
+          <div class="wl-info">
+            <div class="wl-name">Priya Sharma</div>
+            <div class="wl-role">Credit Officer</div>
+            <div class="wl-bar-wrap">
+              <div class="wl-bar"><div class="wl-bar-fill" style="width:90%;background:var(--rose)"></div></div>
+              <span class="wl-count" style="color:var(--rose)">9</span>
+            </div>
+          </div>
+        </div>
+        <div class="workload-item">
+          <div class="wl-av" style="background:var(--teal)">SG</div>
+          <div class="wl-info">
+            <div class="wl-name">Sunita Gharge</div>
+            <div class="wl-role">Operations</div>
+            <div class="wl-bar-wrap">
+              <div class="wl-bar"><div class="wl-bar-fill" style="width:50%;background:var(--amber)"></div></div>
+              <span class="wl-count" style="color:var(--amber)">5</span>
+            </div>
+          </div>
+        </div>
+        <div class="workload-item">
+          <div class="wl-av" style="background:var(--emerald)">VT</div>
+          <div class="wl-info">
+            <div class="wl-name">Vijay Thorat</div>
+            <div class="wl-role">Relationship Manager</div>
+            <div class="wl-bar-wrap">
+              <div class="wl-bar"><div class="wl-bar-fill" style="width:40%;background:var(--emerald)"></div></div>
+              <span class="wl-count" style="color:var(--emerald)">4</span>
+            </div>
+          </div>
+        </div>
+        <div class="workload-item">
+          <div class="wl-av" style="background:var(--rose)">NK</div>
+          <div class="wl-info">
+            <div class="wl-name">Neha Kulkarni</div>
+            <div class="wl-role">Loan Officer</div>
+            <div class="wl-bar-wrap">
+              <div class="wl-bar"><div class="wl-bar-fill" style="width:70%;background:var(--amber)"></div></div>
+              <span class="wl-count" style="color:var(--amber)">7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /right-panel -->
+  </div><!-- /two-col -->
+
+  <!-- ══ TASK MANAGEMENT ══ -->
+  <div class="sec-title">
+    <h2>Task Management</h2>
+    <span class="badge">My Queue</span>
+    <div class="line"></div>
+    <button class="action">View All Tasks →</button>
+  </div>
+  <div class="task-card">
+    <div class="task-tab-nav">
+      <button class="task-tab active" onclick="taskTab(this,'mytasks')">My Tasks <span class="tc">8</span></button>
+      <button class="task-tab" onclick="taskTab(this,'pending')">Pending <span class="tc">12</span></button>
+      <button class="task-tab" onclick="taskTab(this,'completed')">Completed <span class="tc">28</span></button>
+    </div>
+
+    <!-- MY TASKS -->
+    <div class="task-pane active" id="mytasks">
+      <div class="task-row task-head">
+        <span></span><span>Ref ID</span><span>Customer</span><span>Stage</span><span>Officer</span><span>Due Time</span><span>Timer</span><span>TAT</span><span>Remarks</span><span>Action</span>
+      </div>
+      <div class="task-row">
+        <span class="priority-flag high">H</span>
+        <span class="td-ref" style="font-size:11px">VIJ35-4198</span>
+        <div class="td-name" style="font-size:12px">Amol A. Banarse</div>
+        <span class="stage-badge approval" style="font-size:10px">Approval</span>
+        <div class="emp-cell"><div class="emp-av" style="background:var(--gold);width:20px;height:20px;font-size:8px">DM</div><span class="emp-name">Dir. Mane</span></div>
+        <span style="font-size:11px;color:var(--rose);font-weight:700">Today 5:00 PM</span>
+        <span class="timer-badge breach" id="timer-4198">02:14:33</span>
+        <span class="tat-consumed" style="color:var(--rose)">4d 6h</span>
+        <span class="remarks-cell">Sanction committee review pending. Escalate to MD.</span>
+        <div class="action-btns"><button class="act-btn">▶</button></div>
+      </div>
+      <div class="task-row">
+        <span class="priority-flag med">M</span>
+        <span class="td-ref" style="font-size:11px">VIJ35-4173</span>
+        <div class="td-name" style="font-size:12px">Piyush Chandekar</div>
+        <span class="stage-badge cam" style="font-size:10px">CAM Review</span>
+        <div class="emp-cell"><div class="emp-av" style="background:var(--violet);width:20px;height:20px;font-size:8px">PS</div><span class="emp-name">Priya S.</span></div>
+        <span style="font-size:11px;color:var(--amber);font-weight:700">Tomorrow 12:00 PM</span>
+        <span class="timer-badge warn" id="timer-4173">14:07:22</span>
+        <span class="tat-consumed" style="color:var(--amber)">2d 14h</span>
+        <span class="remarks-cell">Income proof verification pending. FOIR at 62%.</span>
+        <div class="action-btns"><button class="act-btn">▶</button></div>
+      </div>
+      <div class="task-row">
+        <span class="priority-flag low">L</span>
+        <span class="td-ref" style="font-size:11px">VIJ35-4194</span>
+        <div class="td-name" style="font-size:12px">Googlewe Pvt Ltd</div>
+        <span class="stage-badge kyc" style="font-size:10px">KYC</span>
+        <div class="emp-cell"><div class="emp-av" style="background:var(--teal);width:20px;height:20px;font-size:8px">SG</div><span class="emp-name">Sunita G.</span></div>
+        <span style="font-size:11px;color:var(--g500);font-weight:700">29/03 3:00 PM</span>
+        <span class="timer-badge running" id="timer-4194">04:18:05</span>
+        <span class="tat-consumed">0d 4h</span>
+        <span class="remarks-cell">GST docs uploaded. MOA/AOA awaited.</span>
+        <div class="action-btns"><button class="act-btn">▶</button></div>
+      </div>
+      <div class="task-row">
+        <span class="priority-flag med">M</span>
+        <span class="td-ref" style="font-size:11px">VIJ35-4068</span>
+        <div class="td-name" style="font-size:12px">Suresh B. Bhagat</div>
+        <span class="stage-badge charges" style="font-size:10px">Charges</span>
+        <div class="emp-cell"><div class="emp-av" style="background:var(--emerald);width:20px;height:20px;font-size:8px">VT</div><span class="emp-name">Vijay T.</span></div>
+        <span style="font-size:11px;color:var(--amber);font-weight:700">28/03 6:00 PM</span>
+        <span class="timer-badge warn" id="timer-4068">01:32:48</span>
+        <span class="tat-consumed" style="color:var(--amber)">3d 8h</span>
+        <span class="remarks-cell">Processing fee ₹2,800 collected. Insurance pending.</span>
+        <div class="action-btns"><button class="act-btn">▶</button></div>
+      </div>
+    </div>
+
+    <!-- PENDING -->
+    <div class="task-pane" id="pending">
+      <div class="task-row task-head">
+        <span></span><span>Ref ID</span><span>Customer</span><span>Stage</span><span>Assigned To</span><span>Due</span><span>Elapsed</span><span>TAT</span><span>Remarks</span><span>Action</span>
+      </div>
+      <div class="task-row">
+        <span class="priority-flag high">H</span>
+        <span class="td-ref" style="font-size:11px">VIJ35-4150</span>
+        <div class="td-name" style="font-size:12px">Ramesh More</div>
+        <span class="stage-badge financial" style="font-size:10px">Financial</span>
+        <div class="emp-cell"><div class="emp-av" style="background:var(--violet);width:20px;height:20px;font-size:8px">PS</div><span class="emp-name">Priya S.</span></div>
+        <span style="font-size:11px;color:var(--rose);font-weight:700">Overdue</span>
+        <span class="timer-badge breach">05:22:11</span>
+        <span class="tat-consumed" style="color:var(--rose)">5d 2h</span>
+        <span class="remarks-cell">Balance sheet FY24 not received from applicant.</span>
+        <div class="action-btns"><button class="act-btn">▶</button></div>
+      </div>
+      <div class="task-row">
+        <span class="priority-flag med">M</span>
+        <span class="td-ref" style="font-size:11px">VIJ35-4142</span>
+        <div class="td-name" style="font-size:12px">Laxmi Enterprises</div>
+        <span class="stage-badge credit" style="font-size:10px">Credit Check</span>
+        <div class="emp-cell"><div class="emp-av" style="background:var(--rose);width:20px;height:20px;font-size:8px">NK</div><span class="emp-name">Neha K.</span></div>
+        <span style="font-size:11px;color:var(--amber);font-weight:700">Today 7:00 PM</span>
+        <span class="timer-badge warn">02:45:30</span>
+        <span class="tat-consumed" style="color:var(--amber)">2d 10h</span>
+        <span class="remarks-cell">CIBIL -1, Fresh applicant. Manual scoring needed.</span>
+        <div class="action-btns"><button class="act-btn">▶</button></div>
+      </div>
+      <div class="task-row">
+        <span class="priority-flag low">L</span>
+        <span class="td-ref" style="font-size:11px">VIJ35-4138</span>
+        <div class="td-name" style="font-size:12px">Shanta Pawar</div>
+        <span class="stage-badge docexec" style="font-size:10px">Doc Execution</span>
+        <div class="emp-cell"><div class="emp-av" style="background:var(--teal);width:20px;height:20px;font-size:8px">AJ</div><span class="emp-name">Amit J.</span></div>
+        <span style="font-size:11px;color:var(--g500);font-weight:700">30/03 2:00 PM</span>
+        <span class="timer-badge running">00:55:12</span>
+        <span class="tat-consumed">0d 22h</span>
+        <span class="remarks-cell">Agreement stamp pending. Borrower to visit branch.</span>
+        <div class="action-btns"><button class="act-btn">▶</button></div>
+      </div>
+    </div>
+
+    <!-- COMPLETED -->
+    <div class="task-pane" id="completed">
+      <div class="task-row task-head">
+        <span></span><span>Ref ID</span><span>Customer</span><span>Stage</span><span>Completed By</span><span>Completed At</span><span>Time Taken</span><span>TAT</span><span>Outcome</span><span></span>
+      </div>
+      <div class="task-row" style="opacity:.8">
+        <span class="priority-flag low" style="background:var(--emerald-dim);color:var(--emerald)">✓</span>
+        <span class="td-ref" style="font-size:11px">VIJ35-4180</span>
+        <div class="td-name" style="font-size:12px">Ganesh Shirke</div>
+        <span class="stage-badge disburse" style="font-size:10px">Disbursement</span>
+        <div class="emp-cell"><div class="emp-av" style="background:var(--teal);width:20px;height:20px;font-size:8px">AJ</div><span class="emp-name">Amit J.</span></div>
+        <span style="font-size:11px;color:var(--g500)">28/03 10:22 AM</span>
+        <span class="timer-badge done">02h 18m</span>
+        <span class="tat-consumed" style="color:var(--emerald)">2d 4h</span>
+        <span class="remarks-cell" style="color:var(--emerald);font-weight:700">✅ Disbursed ₹4,80,000 via NEFT</span>
+        <div class="action-btns"><button class="act-btn">👁</button></div>
+      </div>
+      <div class="task-row" style="opacity:.8">
+        <span class="priority-flag low" style="background:var(--emerald-dim);color:var(--emerald)">✓</span>
+        <span class="td-ref" style="font-size:11px">VIJ35-4175</span>
+        <div class="td-name" style="font-size:12px">Kavita Jadhav</div>
+        <span class="stage-badge approval" style="font-size:10px">Approval</span>
+        <div class="emp-cell"><div class="emp-av" style="background:var(--gold);width:20px;height:20px;font-size:8px">DM</div><span class="emp-name">Dir. Mane</span></div>
+        <span style="font-size:11px;color:var(--g500)">28/03 09:15 AM</span>
+        <span class="timer-badge done">01h 05m</span>
+        <span class="tat-consumed" style="color:var(--emerald)">1d 8h</span>
+        <span class="remarks-cell" style="color:var(--emerald);font-weight:700">✅ Sanctioned ₹2,00,000</span>
+        <div class="action-btns"><button class="act-btn">👁</button></div>
+      </div>
+      <div class="task-row" style="opacity:.8">
+        <span class="priority-flag low" style="background:var(--rose-dim);color:var(--rose)">✗</span>
+        <span class="td-ref" style="font-size:11px">VIJ35-3427</span>
+        <div class="td-name" style="font-size:12px">Suyog R. Mahalle</div>
+        <span class="stage-badge closed" style="font-size:10px">Loan App.</span>
+        <div class="emp-cell"><div class="emp-av" style="background:var(--rose);width:20px;height:20px;font-size:8px">NK</div><span class="emp-name">Neha K.</span></div>
+        <span style="font-size:11px;color:var(--g500)">02/03 04:00 PM</span>
+        <span class="timer-badge done" style="background:var(--rose-dim);color:var(--rose)">05d 02h</span>
+        <span class="tat-consumed">5d 2h</span>
+        <span class="remarks-cell" style="color:var(--rose);font-weight:700">❌ Rejected — Low CIBIL 548</span>
+        <div class="action-btns"><button class="act-btn">👁</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ HQ CONTROL PANEL ══ -->
+  <div class="sec-title">
+    <h2>Head Office Control Panel</h2>
+    <span class="badge">Executive View</span>
+    <div class="line"></div>
+    <button class="action">Full HQ Dashboard →</button>
+  </div>
+  <div class="hq-panel">
+    <div class="hq-header">
+      <span style="font-size:16px">🏛</span>
+      <h3>Godavari Urban Credit Co-op Society — HQ Nanded · Regional Command</h3>
+      <span class="hq-badge">⭐ Executive</span>
+    </div>
+    <div class="hq-grid">
+      <!-- Branch Pending Count -->
+      <div class="hq-card">
+        <div class="hq-card-label">📍 Branch-wise Pending</div>
+        <div class="branch-rows">
+          <div class="branch-row">
+            <span class="br-code">VIJ35</span>
+            <span class="br-name">Vijaywada-1</span>
+            <div class="br-bar"><div class="br-bar-fill" style="width:80%;background:var(--rose-lt)"></div></div>
+            <span class="br-count" style="color:var(--rose-lt)">32</span>
+            <span class="br-tat" style="color:var(--rose-lt)">3.2d</span>
+          </div>
+          <div class="branch-row">
+            <span class="br-code">NAN01</span>
+            <span class="br-name">Nanded HQ</span>
+            <div class="br-bar"><div class="br-bar-fill" style="width:55%;background:var(--amber-lt)"></div></div>
+            <span class="br-count" style="color:var(--amber-lt)">22</span>
+            <span class="br-tat" style="color:var(--amber-lt)">2.1d</span>
+          </div>
+          <div class="branch-row">
+            <span class="br-code">HYD12</span>
+            <span class="br-name">Hyderabad</span>
+            <div class="br-bar"><div class="br-bar-fill" style="width:40%;background:var(--emerald-lt)"></div></div>
+            <span class="br-count" style="color:var(--emerald-lt)">16</span>
+            <span class="br-tat" style="color:var(--emerald-lt)">1.8d</span>
+          </div>
+          <div class="branch-row">
+            <span class="br-code">MUM08</span>
+            <span class="br-name">Mumbai</span>
+            <div class="br-bar"><div class="br-bar-fill" style="width:30%;background:var(--emerald-lt)"></div></div>
+            <span class="br-count" style="color:var(--emerald-lt)">12</span>
+            <span class="br-tat" style="color:var(--emerald-lt)">1.4d</span>
+          </div>
+          <div class="branch-row">
+            <span class="br-code">AUR04</span>
+            <span class="br-name">Aurangabad</span>
+            <div class="br-bar"><div class="br-bar-fill" style="width:60%;background:var(--amber-lt)"></div></div>
+            <span class="br-count" style="color:var(--amber-lt)">24</span>
+            <span class="br-tat" style="color:var(--amber-lt)">2.6d</span>
+          </div>
+        </div>
+      </div>
+      <!-- Sanction Queue -->
+      <div class="hq-card">
+        <div class="hq-card-label">🏛 Sanction Queue — HQ</div>
+        <div class="hq-sanc-queue">
+          <div class="sq-item">
+            <span class="sq-ref">VIJ35-4198</span>
+            <span class="sq-name">Amol A. Banarse</span>
+            <span class="sq-amt">₹48L</span>
+            <span class="sq-status urgent">Urgent</span>
+          </div>
+          <div class="sq-item">
+            <span class="sq-ref">NAN01-3891</span>
+            <span class="sq-name">Mahesh Industries</span>
+            <span class="sq-amt">₹1.2Cr</span>
+            <span class="sq-status today">Today</span>
+          </div>
+          <div class="sq-item">
+            <span class="sq-ref">HYD12-2245</span>
+            <span class="sq-name">K.V. Reddy & Sons</span>
+            <span class="sq-amt">₹85L</span>
+            <span class="sq-status waiting">Tomorrow</span>
+          </div>
+          <div class="sq-item">
+            <span class="sq-ref">AUR04-1782</span>
+            <span class="sq-name">Shri Enterprises</span>
+            <span class="sq-amt">₹32L</span>
+            <span class="sq-status waiting">30/03</span>
+          </div>
+          <div class="sq-item">
+            <span class="sq-ref">MUM08-0991</span>
+            <span class="sq-name">Ratan Fintech Ltd</span>
+            <span class="sq-amt">₹2.1Cr</span>
+            <span class="sq-status today">Board Mtg</span>
+          </div>
+        </div>
+      </div>
+      <!-- Disbursement Queue -->
+      <div class="hq-card">
+        <div class="hq-card-label">💸 Disbursement Queue</div>
+        <div class="hq-sanc-queue">
+          <div class="sq-item">
+            <span class="sq-ref">VIJ35-4068</span>
+            <span class="sq-name">Suresh B. Bhagat</span>
+            <span class="sq-amt">₹1.9L</span>
+            <span class="sq-status today">NEFT</span>
+          </div>
+          <div class="sq-item">
+            <span class="sq-ref">NAN01-3799</span>
+            <span class="sq-name">Pooja Agro Pvt</span>
+            <span class="sq-amt">₹22L</span>
+            <span class="sq-status today">RTGS</span>
+          </div>
+          <div class="sq-item">
+            <span class="sq-ref">HYD12-2180</span>
+            <span class="sq-name">S. Venkata Rao</span>
+            <span class="sq-amt">₹5.5L</span>
+            <span class="sq-status waiting">Cheque</span>
+          </div>
+          <div class="sq-item">
+            <span class="sq-ref">MUM08-0955</span>
+            <span class="sq-name">Apex Traders</span>
+            <span class="sq-amt">₹14L</span>
+            <span class="sq-status urgent">Overdue</span>
+          </div>
+          <div class="sq-item">
+            <span class="sq-ref">AUR04-1740</span>
+            <span class="sq-name">Bhosale Construction</span>
+            <span class="sq-amt">₹48L</span>
+            <span class="sq-status waiting">Pending Docs</span>
+          </div>
+        </div>
+      </div>
+      <!-- SLA Heatmap -->
+      <div class="hq-card" style="border-right:none">
+        <div class="hq-card-label">🌡 Branch SLA Heatmap</div>
+        <div class="hq-heatmap">
+          <div class="heat-cell heat-breach">
+            <div class="hc-code">VIJ35</div>
+            <div class="hc-val">68%</div>
+            <div class="hc-label">Breach Risk</div>
+          </div>
+          <div class="heat-cell heat-warn">
+            <div class="hc-code">NAN01</div>
+            <div class="hc-val">84%</div>
+            <div class="hc-label">Warning</div>
+          </div>
+          <div class="heat-cell heat-ok">
+            <div class="hc-code">HYD12</div>
+            <div class="hc-val">96%</div>
+            <div class="hc-label">On Track</div>
+          </div>
+          <div class="heat-cell heat-ok">
+            <div class="hc-code">MUM08</div>
+            <div class="hc-val">98%</div>
+            <div class="hc-label">Excellent</div>
+          </div>
+          <div class="heat-cell heat-warn">
+            <div class="hc-code">AUR04</div>
+            <div class="hc-val">79%</div>
+            <div class="hc-label">Monitor</div>
+          </div>
+          <div class="heat-cell heat-ok">
+            <div class="hc-code">PNE06</div>
+            <div class="hc-val">94%</div>
+            <div class="hc-label">On Track</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ BUSINESS CUSTOMER DOCS ══ -->
+  <div class="sec-title">
+    <h2>Business / Corporate Document Tracker</h2>
+    <span class="badge">Non-Individual</span>
+    <div class="line"></div>
+    <button class="action">Upload Documents →</button>
+  </div>
+  <div class="biz-docs-grid">
+    <div class="biz-doc-card">
+      <span class="bdc-icon">📄</span>
+      <div class="bdc-title">GST Registration</div>
+      <div class="bdc-sub">GST Certificate & Returns (6M)</div>
+      <span class="bdc-status ok">✓ Uploaded</span>
+    </div>
+    <div class="biz-doc-card">
+      <span class="bdc-icon">📊</span>
+      <div class="bdc-title">ITR Documents</div>
+      <div class="bdc-sub">Last 3 Years IT Returns</div>
+      <span class="bdc-status ok">✓ Verified</span>
+    </div>
+    <div class="biz-doc-card">
+      <span class="bdc-icon">📈</span>
+      <div class="bdc-title">Financial Statements</div>
+      <div class="bdc-sub">Audited P&L, Balance Sheet</div>
+      <span class="bdc-status pend">⏳ Awaited</span>
+    </div>
+    <div class="biz-doc-card">
+      <span class="bdc-icon">📋</span>
+      <div class="bdc-title">Board Resolution</div>
+      <div class="bdc-sub">BR for Loan Authorization</div>
+      <span class="bdc-status req">Required</span>
+    </div>
+    <div class="biz-doc-card">
+      <span class="bdc-icon">🪪</span>
+      <div class="bdc-title">Auth. Signatory KYC</div>
+      <div class="bdc-sub">PAN, Aadhaar, Photo</div>
+      <span class="bdc-status ok">✓ Uploaded</span>
+    </div>
+    <div class="biz-doc-card">
+      <span class="bdc-icon">🏦</span>
+      <div class="bdc-title">Bank Statement</div>
+      <div class="bdc-sub">12 Months CC/OD Statement</div>
+      <span class="bdc-status pend">⏳ Partial</span>
+    </div>
+    <div class="biz-doc-card">
+      <span class="bdc-icon">📁</span>
+      <div class="bdc-title">CAM Dossier</div>
+      <div class="bdc-sub">Complete CAM Document</div>
+      <span class="bdc-status req">Prepare CAM</span>
+    </div>
+  </div>
+
+  <!-- ══ BOTTOM ALERTS + APPROVALS + WORKLOAD ══ -->
+  <div class="bottom-grid">
+    <!-- SLA Alerts -->
+    <div class="mini-card">
+      <div class="mini-header">
+        <span>🚨</span><h4>SLA & Breach Alerts</h4>
+        <a class="view-all" href="#">View All</a>
+      </div>
+      <div class="alert-row">
+        <div class="alert-dot breach"></div>
+        <div>
+          <div class="alert-text"><strong>VIJ35-4198</strong> — Amol Banarse: Approval pending 4d 6h. SLA breached by 1d 6h.</div>
+          <div class="alert-time">Escalated to MD · 2h ago</div>
+        </div>
+      </div>
+      <div class="alert-row">
+        <div class="alert-dot warn"></div>
+        <div>
+          <div class="alert-text"><strong>VIJ35-4150</strong> — Ramesh More: Financial analysis overdue by 2 days.</div>
+          <div class="alert-time">Assigned to Priya S. · 5h ago</div>
+        </div>
+      </div>
+      <div class="alert-row">
+        <div class="alert-dot warn"></div>
+        <div>
+          <div class="alert-text"><strong>AUR04 Branch</strong> — 3 cases crossing SLA threshold. GM notified.</div>
+          <div class="alert-time">Auto-alert · 30 min ago</div>
+        </div>
+      </div>
+      <div class="alert-row">
+        <div class="alert-dot info"></div>
+        <div>
+          <div class="alert-text"><strong>MUM08-0955</strong> — Apex Traders disbursement overdue. Ops team alerted.</div>
+          <div class="alert-time">System alert · 1h ago</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Approval Chain -->
+    <div class="mini-card">
+      <div class="mini-header">
+        <span>✍️</span><h4>Approval Chain — VIJ35-4198</h4>
+        <a class="view-all" href="#">Details</a>
+      </div>
+      <div class="approval-row">
+        <div class="ar-av" style="background:var(--brand)">RK</div>
+        <div class="ar-info">
+          <div class="ar-name">Rahul Kulkarni</div>
+          <div class="ar-role">Branch Manager · VIJ35</div>
+        </div>
+        <span class="ar-status approved">✓ Approved</span>
+      </div>
+      <div class="approval-row">
+        <div class="ar-av" style="background:var(--violet)">PS</div>
+        <div class="ar-info">
+          <div class="ar-name">Priya Sharma</div>
+          <div class="ar-role">Credit Officer · CAM Prepared</div>
+        </div>
+        <span class="ar-status approved">✓ Done</span>
+      </div>
+      <div class="approval-row">
+        <div class="ar-av" style="background:var(--navy-500)">SP</div>
+        <div class="ar-info">
+          <div class="ar-name">S.P. Deshmukh</div>
+          <div class="ar-role">GM – Credit · HQ Nanded</div>
+        </div>
+        <span class="ar-status pending">⏳ Pending</span>
+      </div>
+      <div class="approval-row">
+        <div class="ar-av" style="background:var(--gold)">DM</div>
+        <div class="ar-info">
+          <div class="ar-name">Dir. D.K. Mane</div>
+          <div class="ar-role">MD & Sanction Authority · HQ</div>
+        </div>
+        <span class="ar-status waiting">🔒 Awaiting</span>
+      </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="mini-card">
+      <div class="mini-header">
+        <span>⚡</span><h4>Today's Activity Feed</h4>
+        <a class="view-all" href="#">Refresh</a>
+      </div>
+      <div class="alert-row">
+        <div class="alert-dot info"></div>
+        <div>
+          <div class="alert-text">Kavita Jadhav — <strong>₹2L Sanctioned</strong> by Dir. Mane</div>
+          <div class="alert-time">09:15 AM today</div>
+        </div>
+      </div>
+      <div class="alert-row">
+        <div class="alert-dot info" style="background:var(--emerald)"></div>
+        <div>
+          <div class="alert-text">Ganesh Shirke — <strong>₹4.8L Disbursed</strong> via NEFT successfully</div>
+          <div class="alert-time">10:22 AM today</div>
+        </div>
+      </div>
+      <div class="alert-row">
+        <div class="alert-dot info"></div>
+        <div>
+          <div class="alert-text">3 New applications registered by Rahul K. this morning</div>
+          <div class="alert-time">11:00 AM today</div>
+        </div>
+      </div>
+      <div class="alert-row">
+        <div class="alert-dot warn"></div>
+        <div>
+          <div class="alert-text">Piyush Chandekar — CAM sent for review. FOIR flagged at 62%.</div>
+          <div class="alert-time">02:14 PM today</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div><!-- /shell -->
+
+<!-- STATUS BAR -->
+<div class="status-bar">
+  <div class="sb-item ok"><div class="dot"></div><span>System Online</span></div>
+  <div class="sb-item ok"><div class="dot"></div><span>DB Connected</span></div>
+  <div class="sb-item ok"><div class="dot"></div><span>CIBIL API: Live</span></div>
+  <div class="sb-item warn"><div class="dot"></div><span>4 SLA Breach</span></div>
+  <div class="sb-item ok"><div class="dot"></div><span>NEFT Gateway: Active</span></div>
+  <div class="sb-item ok"><div class="dot"></div><span>eSign: Online</span></div>
+  <span style="flex:1"></span>
+  <div class="sb-item ok"><div class="dot"></div><span>VIJ35 · Branch Manager · Session Active</span></div>
+</div>
+
+<script>
+/* ── LIVE CLOCK ── */
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('live-clock').textContent = h+':'+m+':'+s;
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  document.getElementById('live-date').textContent =
+    days[now.getDay()]+', '+now.getDate()+' '+months[now.getMonth()]+' '+now.getFullYear();
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+/* ── LIVE TAT TIMERS ── */
+const tatStartTimes = {
+  '4198': new Date(Date.now() - (4*86400+6*3600+12*60)*1000),
+  '4194': new Date(Date.now() - (4*3600+18*60)*1000),
+  '4191': new Date(Date.now() - (6*3600+52*60)*1000),
+  '4173': new Date(Date.now() - (2*86400+14*3600+7*60)*1000),
+  '4171': new Date(Date.now() - (1*3600+43*60)*1000),
+  '4153': new Date(Date.now() - (1*86400+2*3600+30*60)*1000),
+  '4068': new Date(Date.now() - (3*86400+8*3600+20*60)*1000),
+};
+const timerStartTimes = {
+  '4198': new Date(Date.now() - (2*3600+14*60+33)*1000),
+  '4173': new Date(Date.now() - (14*3600+7*60+22)*1000),
+  '4194': new Date(Date.now() - (4*3600+18*60+5)*1000),
+  '4068': new Date(Date.now() - (1*3600+32*60+48)*1000),
+};
+function formatTAT(ms) {
+  const s = Math.floor(ms/1000);
+  const d = Math.floor(s/86400);
+  const h = Math.floor((s%86400)/3600);
+  const m = Math.floor((s%3600)/60);
+  return (d>0?d+'d ':'')+String(h).padStart(2,'0')+'h '+String(m).padStart(2,'0')+'m';
+}
+function formatTimer(ms) {
+  const s = Math.floor(ms/1000);
+  const h = Math.floor(s/3600);
+  const m = Math.floor((s%3600)/60);
+  const sc = s%60;
+  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sc).padStart(2,'0');
+}
+function updateTimers() {
+  const now = Date.now();
+  Object.entries(tatStartTimes).forEach(([id, start]) => {
+    const el = document.getElementById('tat-'+id);
+    if (el) el.textContent = formatTAT(now - start.getTime());
+  });
+  Object.entries(timerStartTimes).forEach(([id, start]) => {
+    const el = document.getElementById('timer-'+id);
+    if (el) el.textContent = formatTimer(now - start.getTime());
+  });
+}
+updateTimers();
+setInterval(updateTimers, 1000);
+
+/* ── TASK TABS ── */
+function taskTab(btn, paneId) {
+  document.querySelectorAll('.task-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.task-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(paneId).classList.add('active');
+}
+
+/* ── TABLE FILTER ── */
+function filterTable(btn, filter) {
+  document.querySelectorAll('.tt-filter').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ── SEARCH PILLS ── */
+document.querySelectorAll('.search-type-pill').forEach(pill => {
+  pill.addEventListener('click', function() {
+    document.querySelectorAll('.search-type-pill').forEach(p => p.classList.remove('active'));
+    this.classList.add('active');
+    document.querySelector('.sb-search input').placeholder =
+      'Search by ' + this.textContent + '…';
+  });
+});
+
+/* ── PIPELINE HIGHLIGHT ── */
+function highlightStage(el) {
+  document.querySelectorAll('.pipe-stage').forEach(s => s.style.background = '');
+  el.style.background = '#F0F7FF';
+}
+
+/* ── LEFT NAV ── */
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', function() {
+    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
